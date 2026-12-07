@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" class="h-full">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Link Hub Admin | Fast Panel</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -39,42 +39,48 @@
 
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn {
       from { opacity: 0; }
-      to { opacity: 1; }
+      to   { opacity: 1; }
     }
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes scaleIn {
       from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
+      to   { opacity: 1; transform: scale(1); }
     }
     @keyframes toastIn {
       from { opacity: 0; transform: translateX(40px); }
-      to { opacity: 1; transform: translateX(0); }
+      to   { opacity: 1; transform: translateX(0); }
     }
     @keyframes shimmer {
-      0% { background-position: -200% 0; }
+      0%   { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
 
-    .anim-fade-up { animation: fadeInUp 0.5s ease-out both; }
-    .anim-fade { animation: fadeIn 0.4s ease-out both; }
+    .anim-fade-up    { animation: fadeInUp 0.5s ease-out both; }
+    .anim-fade       { animation: fadeIn 0.4s ease-out both; }
     .anim-slide-down { animation: slideDown 0.35s ease-out both; }
-    .anim-scale-in { animation: scaleIn 0.3s ease-out both; }
-    .anim-toast { animation: toastIn 0.4s ease-out both; }
+    .anim-scale-in   { animation: scaleIn 0.3s ease-out both; }
+    .anim-toast      { animation: toastIn 0.4s ease-out both; }
 
     .stagger-1 { animation-delay: 0.05s; }
     .stagger-2 { animation-delay: 0.1s; }
     .stagger-3 { animation-delay: 0.15s; }
     .stagger-4 { animation-delay: 0.2s; }
 
-    .link-card { transition: transform 0.2s ease, box-shadow 0.2s ease; will-change: transform; }
-    .link-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+    .link-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
 
     .toggle-track { transition: background-color 0.2s ease; }
     .toggle-thumb { transition: transform 0.2s ease; }
@@ -83,7 +89,7 @@
       background: linear-gradient(135deg, #6d28d9, #7c3aed, #8b5cf6);
       transition: all 0.15s ease;
     }
-    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-primary:hover  { filter: brightness(1.07); transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0); }
 
     .search-input:focus { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2); }
@@ -109,132 +115,410 @@
 
     .gradient-mesh {
       background:
-        radial-gradient(ellipse at 20% 50%, rgba(124,58,237,0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.1) 0%, transparent 50%),
-        radial-gradient(ellipse at 60% 80%, rgba(109,40,217,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.1)  0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(109, 40, 217, 0.08) 0%, transparent 50%),
         #0f0a1a;
     }
 
-    .admin-back-btn{
-      position:absolute;
-      top:16px;
-      left:16px;
-      padding:6px 10px;
-      border-radius:8px;
-      background:rgba(255,255,255,0.05);
-      border:1px solid rgba(255,255,255,0.15);
-      color:#c4b5fd;
-      font-size:13px;
-      cursor:pointer;
-      transition:all 0.2s ease;
+    .admin-back-btn {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #c4b5fd;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .admin-back-btn:hover{
-      background:rgba(255,255,255,0.12);
-      color:#ffffff;
-      border-color:rgba(255,255,255,0.25);
+    .admin-back-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ---------- Scroll to top button ---------- */
+    #scroll-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6d28d9, #7c3aed, #8b5cf6);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.9);
+      transition: opacity 0.28s ease,
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.28s ease,
+                  filter 0.2s ease;
+    }
+    #scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    #scroll-top-btn.visible:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px) scale(1);
+    }
+    #scroll-top-btn.visible:active {
+      transform: translateY(0) scale(0.96);
     }
   </style>
- </head>
- <body class="h-full font-body text-slate-800" style="background: #f8f7fc;"><!-- ACCESS GATE -->
+</head>
+<body class="h-full font-body text-slate-800" style="background: #f8f7fc;">
+
+  <!-- ============ ACCESS GATE ============ -->
   <div id="access-gate" class="h-full w-full flex items-center justify-center gradient-mesh">
-   <div class="glass-card rounded-2xl p-10 max-w-sm w-full mx-4 anim-scale-in text-center relative">
-    <a href="index.html" class="admin-back-btn" onclick="location.replace('index.html')">← Back</a>
-    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center shadow-lg">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9.5 12l2 2 3-3"/></svg>
+    <div class="glass-card rounded-2xl p-10 max-w-sm w-full mx-4 anim-scale-in text-center relative">
+      <a href="index.html" class="admin-back-btn" onclick="location.replace('index.html')">← Back</a>
+      <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+          <path d="M9.5 12l2 2 3-3"/>
+        </svg>
+      </div>
+      <h1 class="font-heading text-2xl font-bold text-white mb-2">Link Hub Admin</h1>
+      <p class="text-violet-300 text-sm mb-8">Enter your access code to continue</p>
+      <div class="relative mb-4">
+        <input id="access-code" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+               class="access-input w-full bg-white/10 border border-white/20 rounded-xl py-4 text-white placeholder-white/30 focus:outline-none focus:border-violet-400 transition-colors"
+               placeholder="····">
+      </div>
+      <p id="access-error" class="text-rose-400 text-sm mb-4 hidden">Incorrect code. Try again.</p>
+      <button id="access-btn" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold text-sm tracking-wide">Unlock Dashboard</button>
+      <p class="text-violet-400/50 text-xs mt-6">Authorized personnel only</p>
     </div>
-    <h1 class="font-heading text-2xl font-bold text-white mb-2">Link Hub Admin</h1>
-    <p class="text-violet-300 text-sm mb-8">Enter your access code to continue</p>
-    <div class="relative mb-4"><input id="access-code" type="text" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="access-input w-full bg-white/10 border border-white/20 rounded-xl py-4 text-white placeholder-white/30 focus:outline-none focus:border-violet-400 transition-colors" placeholder="····"></div>
-    <p id="access-error" class="text-rose-400 text-sm mb-4 hidden">Incorrect code. Try again.</p>
-    <button id="access-btn" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold text-sm tracking-wide">Unlock Dashboard</button>
-    <p class="text-violet-400/50 text-xs mt-6">Authorized personnel only</p>
-   </div>
-  </div><!-- DASHBOARD (FAST) -->
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
   <div id="dashboard" class="h-full w-full hidden" style="background: #f8f7fc;">
-   <div class="h-full w-full overflow-auto">
-    <header class="w-full" style="background: linear-gradient(135deg, #1a0a2e 0%, #2d1654 40%, #4c1d95 100%);">
-     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex items-center justify-between mb-6 anim-fade-up">
-       <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center shadow-lg"><i data-lucide="link" class="w-5 h-5 text-white"></i></div><div><h1 id="header-title" class="font-heading text-xl sm:text-2xl font-bold text-white">Link Hub Admin</h1><p id="header-subtitle" class="text-violet-300 text-xs sm:text-sm">Manage your links</p></div></div><button id="logout-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm transition-all border border-white/10"><i data-lucide="log-out" class="w-4 h-4"></i><span class="hidden sm:inline">Logout</span></button>
+    <div id="dashboard-scroll" class="h-full w-full overflow-auto">
+
+      <!-- Header -->
+      <header class="w-full" style="background: linear-gradient(135deg, #1a0a2e 0%, #2d1654 40%, #4c1d95 100%);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <div class="flex items-center justify-between mb-6 anim-fade-up">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center shadow-lg">
+                <i data-lucide="link" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <h1 class="font-heading text-xl sm:text-2xl font-bold text-white">Link Hub Admin</h1>
+                <p class="text-violet-300 text-xs sm:text-sm">Manage your links</p>
+              </div>
+            </div>
+            <button id="logout-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm transition-all border border-white/10">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-3 sm:gap-4 anim-fade-up stagger-2">
+            <div class="glass-card rounded-xl p-3 sm:p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="layers" class="w-4 h-4 text-violet-300"></i>
+                <span class="text-violet-300 text-xs">Total</span>
+              </div>
+              <p id="stat-total" class="text-white text-xl sm:text-2xl font-bold">0</p>
+            </div>
+            <div class="glass-card rounded-xl p-3 sm:p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="globe" class="w-4 h-4 text-emerald-300"></i>
+                <span class="text-emerald-300 text-xs">Published</span>
+              </div>
+              <p id="stat-published" class="text-white text-xl sm:text-2xl font-bold">0</p>
+            </div>
+            <div class="glass-card rounded-xl p-3 sm:p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="file-edit" class="w-4 h-4 text-amber-300"></i>
+                <span class="text-amber-300 text-xs">Drafts</span>
+              </div>
+              <p id="stat-drafts" class="text-white text-xl sm:text-2xl font-bold">0</p>
+            </div>
+            <div class="glass-card rounded-xl p-3 sm:p-4">
+              <div class="flex items-center gap-2 mb-1">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-300"></i>
+                <span class="text-sky-300 text-xs">Total Clicks</span>
+              </div>
+              <p id="stat-clicks" class="text-white text-xl sm:text-2xl font-bold">0</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Search + Filter + Add -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-5">
+        <div class="glass-card-light rounded-2xl p-4 shadow-lg anim-fade-up stagger-3">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex-1 relative">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+              <input id="search-input" type="text" placeholder="Search links..."
+                     class="search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:border-violet-400 transition-all">
+            </div>
+            <div class="flex gap-2">
+              <select id="filter-select" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-violet-400 text-slate-600 cursor-pointer">
+                <option value="all">All Links</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+              </select>
+              <button id="sort-btn" type="button"
+                      class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-600 hover:border-violet-400 hover:text-violet-600 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                      aria-label="Sort links">
+                <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
+                <span id="sort-label">Newest</span>
+              </button>
+              <button id="add-link-btn" class="btn-primary px-5 py-2.5 rounded-xl text-white text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="plus" class="w-4 h-4"></i>Add Link
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="grid grid-cols-4 gap-3 sm:gap-4 anim-fade-up stagger-2">
-       <div class="glass-card rounded-xl p-3 sm:p-4"><div class="flex items-center gap-2 mb-1"><i data-lucide="layers" class="w-4 h-4 text-violet-300"></i><span class="text-violet-300 text-xs">Total</span></div><p id="stat-total" class="text-white text-xl sm:text-2xl font-bold">0</p></div>
-       <div class="glass-card rounded-xl p-3 sm:p-4"><div class="flex items-center gap-2 mb-1"><i data-lucide="globe" class="w-4 h-4 text-emerald-300"></i><span class="text-emerald-300 text-xs">Published</span></div><p id="stat-published" class="text-white text-xl sm:text-2xl font-bold">0</p></div>
-       <div class="glass-card rounded-xl p-3 sm:p-4"><div class="flex items-center gap-2 mb-1"><i data-lucide="file-edit" class="w-4 h-4 text-amber-300"></i><span class="text-amber-300 text-xs">Drafts</span></div><p id="stat-drafts" class="text-white text-xl sm:text-2xl font-bold">0</p></div>
-       <div class="glass-card rounded-xl p-3 sm:p-4"><div class="flex items-center gap-2 mb-1"><i data-lucide="mouse-pointer-click" class="w-4 h-4 text-sky-300"></i><span class="text-sky-300 text-xs">Total Clicks</span></div><p id="stat-clicks" class="text-white text-xl sm:text-2xl font-bold">0</p></div>
-      </div>
-     </div>
-    </header>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-5">
-     <div class="glass-card-light rounded-2xl p-4 shadow-lg anim-fade-up stagger-3">
-      <div class="flex flex-col sm:flex-row gap-3">
-       <div class="flex-1 relative"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i><input id="search-input" type="text" placeholder="Search links..." class="search-input w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 focus:outline-none focus:border-violet-400 transition-all"></div>
-       <div class="flex gap-2"><select id="filter-select" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-violet-400 text-slate-600 cursor-pointer"><option value="all">All Links</option><option value="published">Published</option><option value="draft">Drafts</option></select><button id="add-link-btn" class="btn-primary px-5 py-2.5 rounded-xl text-white text-sm font-semibold flex items-center gap-2 whitespace-nowrap"><i data-lucide="plus" class="w-4 h-4"></i>Add Link</button></div>
-      </div>
-     </div>
+
+      <!-- Links -->
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+        <!-- Skeleton -->
+        <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4">
+            <div class="skeleton h-36 mb-4"></div>
+            <div class="skeleton h-5 w-3/4 mb-2"></div>
+            <div class="skeleton h-4 w-1/2 mb-3"></div>
+            <div class="skeleton h-8 w-full"></div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4 hidden sm:block">
+            <div class="skeleton h-36 mb-4"></div>
+            <div class="skeleton h-5 w-3/4 mb-2"></div>
+            <div class="skeleton h-4 w-1/2 mb-3"></div>
+            <div class="skeleton h-8 w-full"></div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4 hidden lg:block">
+            <div class="skeleton h-36 mb-4"></div>
+            <div class="skeleton h-5 w-3/4 mb-2"></div>
+            <div class="skeleton h-4 w-1/2 mb-3"></div>
+            <div class="skeleton h-8 w-full"></div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="hidden text-center py-16 anim-fade-up">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-violet-50 flex items-center justify-center">
+            <i data-lucide="link-2-off" class="w-9 h-9 text-violet-300"></i>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-slate-700 mb-2">No links yet</h3>
+          <p class="text-slate-400 text-sm mb-6">Add your first link to get started</p>
+          <button id="empty-add-btn" class="btn-primary px-6 py-3 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i>Add Your First Link
+          </button>
+        </div>
+
+        <!-- Grid -->
+        <div id="links-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </main>
+
+      <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center">
+        <p class="text-slate-400 text-xs">Link Hub Admin · Fast &amp; Secure</p>
+      </footer>
     </div>
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-     <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4"><div class="skeleton h-36 mb-4"></div><div class="skeleton h-5 w-3/4 mb-2"></div><div class="skeleton h-4 w-1/2 mb-3"></div><div class="skeleton h-8 w-full"></div></div>
-      <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4 hidden sm:block"><div class="skeleton h-36 mb-4"></div><div class="skeleton h-5 w-3/4 mb-2"></div><div class="skeleton h-4 w-1/2 mb-3"></div><div class="skeleton h-8 w-full"></div></div>
-      <div class="rounded-2xl overflow-hidden border border-slate-100 bg-white p-4 hidden lg:block"><div class="skeleton h-36 mb-4"></div><div class="skeleton h-5 w-3/4 mb-2"></div><div class="skeleton h-4 w-1/2 mb-3"></div><div class="skeleton h-8 w-full"></div></div>
-     </div>
-     <div id="empty-state" class="hidden text-center py-16 anim-fade-up"><div class="w-20 h-20 mx-auto mb-6 rounded-full bg-violet-50 flex items-center justify-center"><i data-lucide="link-2-off" class="w-9 h-9 text-violet-300"></i></div><h3 class="font-heading text-xl font-bold text-slate-700 mb-2" id="empty-title">No links yet</h3><p class="text-slate-400 text-sm mb-6" id="empty-message">Add your first link to get started</p><button id="empty-add-btn" class="btn-primary px-6 py-3 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Add Your First Link</button></div>
-     <div id="links-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </main>
-    <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center"><p class="text-slate-400 text-xs">Link Hub Admin · Fast & Secure</p></footer>
-   </div>
-  </div><!-- MODALS (unchanged functionally but optimized) -->
-  <div id="link-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay"><div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90%] overflow-auto anim-scale-in"><div class="p-6 border-b border-slate-100"><div class="flex items-center justify-between"><h2 id="modal-title" class="font-heading text-xl font-bold text-slate-800">Add New Link</h2><button id="modal-close" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button></div></div><form id="link-form" class="p-6 space-y-4"><div><label for="link-title-input" class="block text-sm font-medium text-slate-600 mb-1.5">Title *</label><input id="link-title-input" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all" placeholder="My Awesome Link"></div><div><label for="link-url-input" class="block text-sm font-medium text-slate-600 mb-1.5">URL *</label><input id="link-url-input" type="url" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all" placeholder="https://example.com"></div><div><label for="link-thumb-input" class="block text-sm font-medium text-slate-600 mb-1.5">Thumbnail Emoji</label><input id="link-thumb-input" type="text" maxlength="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all" placeholder="🔗"><p class="text-xs text-slate-400 mt-1">Enter an emoji for the link thumbnail</p></div><div><label for="link-desc-input" class="block text-sm font-medium text-slate-600 mb-1.5">Description</label><textarea id="link-desc-input" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all resize-none" placeholder="Brief description of this link..."></textarea></div><div><label for="link-categories-input" class="block text-sm font-medium text-slate-600 mb-1.5">Categories / Tags</label><input id="link-categories-input" type="text" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all" placeholder="Frontend, React, JavaScript"><p class="text-xs text-slate-400 mt-1">Separate with commas</p></div><div class="flex items-center justify-between py-2"><div><p class="text-sm font-medium text-slate-600">Publish immediately</p><p class="text-xs text-slate-400">Make this link visible to visitors</p></div><button type="button" id="publish-toggle" class="toggle-track w-11 h-6 rounded-full bg-slate-200 relative cursor-pointer" data-on="false"><span class="toggle-thumb absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm"></span></button></div><div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50"><p class="text-xs font-medium text-slate-400 mb-3 uppercase tracking-wider">Preview</p><div class="flex items-center gap-3"><div id="preview-thumb" class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center text-2xl shrink-0">🔗</div><div class="min-w-0"><p id="preview-title" class="text-sm font-semibold text-slate-700 truncate">Link Title</p><p id="preview-desc" class="text-xs text-slate-400 truncate">Description will appear here</p></div></div></div><input type="hidden" id="editing-id" value=""><div class="flex gap-3 pt-2"><button type="button" id="modal-cancel" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">Cancel</button><button type="submit" id="modal-submit" class="btn-primary flex-1 py-3 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2"><span id="submit-text">Add Link</span><svg id="submit-spinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewbox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg></button></div></form></div></div>
-  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay"><div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full anim-scale-in p-6 text-center"><div class="w-14 h-14 mx-auto mb-4 rounded-full bg-rose-50 flex items-center justify-center"><i data-lucide="trash-2" class="w-6 h-6 text-rose-500"></i></div><h3 class="font-heading text-lg font-bold text-slate-800 mb-2">Delete Link?</h3><p id="delete-link-name" class="text-slate-500 text-sm mb-6">This action cannot be undone.</p><div class="flex gap-3"><button id="delete-cancel" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">Cancel</button><button id="delete-confirm" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2"><span id="delete-text">Delete</span><svg id="delete-spinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewbox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg></button></div></div></div>
+
+    <!-- Scroll to top -->
+    <button id="scroll-top-btn" type="button" aria-label="Scroll to top">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- ============ LINK MODAL (add/edit) ============ -->
+  <div id="link-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90%] overflow-auto anim-scale-in">
+      <div class="p-6 border-b border-slate-100">
+        <div class="flex items-center justify-between">
+          <h2 id="modal-title" class="font-heading text-xl font-bold text-slate-800">Add New Link</h2>
+          <button id="modal-close" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-5 h-5 text-slate-400"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="link-form" class="p-6 space-y-4">
+        <div>
+          <label for="link-title-input" class="block text-sm font-medium text-slate-600 mb-1.5">Title *</label>
+          <input id="link-title-input" type="text" required
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all"
+                 placeholder="My Awesome Link">
+        </div>
+
+        <div>
+          <label for="link-url-input" class="block text-sm font-medium text-slate-600 mb-1.5">URL *</label>
+          <input id="link-url-input" type="url" required
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all"
+                 placeholder="https://example.com">
+        </div>
+
+        <div>
+          <label for="link-thumb-input" class="block text-sm font-medium text-slate-600 mb-1.5">Thumbnail Emoji</label>
+          <input id="link-thumb-input" type="text" maxlength="4"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all"
+                 placeholder="🔗">
+          <p id="link-thumb-hint" class="text-xs text-slate-400 mt-1">Enter an emoji for the link thumbnail</p>
+        </div>
+
+        <div>
+          <label for="link-desc-input" class="block text-sm font-medium text-slate-600 mb-1.5">Description</label>
+          <textarea id="link-desc-input" rows="3"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all resize-none"
+                    placeholder="Brief description of this link..."></textarea>
+        </div>
+
+        <div>
+          <label for="link-categories-input" class="block text-sm font-medium text-slate-600 mb-1.5">Categories / Tags</label>
+          <input id="link-categories-input" type="text"
+                 class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 transition-all"
+                 placeholder="Frontend, React, JavaScript">
+          <p class="text-xs text-slate-400 mt-1">Separate with commas</p>
+        </div>
+
+        <div class="flex items-center justify-between py-2">
+          <div>
+            <p class="text-sm font-medium text-slate-600">Publish immediately</p>
+            <p class="text-xs text-slate-400">Make this link visible to visitors</p>
+          </div>
+          <button type="button" id="publish-toggle" class="toggle-track w-11 h-6 rounded-full bg-slate-200 relative cursor-pointer" data-on="false">
+            <span class="toggle-thumb absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm"></span>
+          </button>
+        </div>
+
+        <div class="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
+          <p class="text-xs font-medium text-slate-400 mb-3 uppercase tracking-wider">Preview</p>
+          <div class="flex items-center gap-3">
+            <div id="preview-thumb" class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-100 to-purple-100 flex items-center justify-center text-2xl shrink-0">🔗</div>
+            <div class="min-w-0">
+              <p id="preview-title" class="text-sm font-semibold text-slate-700 truncate">Link Title</p>
+              <p id="preview-desc" class="text-xs text-slate-400 truncate">Description will appear here</p>
+            </div>
+          </div>
+        </div>
+
+        <input type="hidden" id="editing-id" value="">
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" id="modal-cancel"
+                  class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">
+            Cancel
+          </button>
+          <button type="submit" id="modal-submit"
+                  class="btn-primary flex-1 py-3 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2">
+            <span id="submit-text">Add Link</span>
+            <svg id="submit-spinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ DELETE MODAL ============ -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full anim-scale-in p-6 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-rose-50 flex items-center justify-center">
+        <i data-lucide="trash-2" class="w-6 h-6 text-rose-500"></i>
+      </div>
+      <h3 class="font-heading text-lg font-bold text-slate-800 mb-2">Delete Link?</h3>
+      <p id="delete-link-name" class="text-slate-500 text-sm mb-6">This action cannot be undone.</p>
+      <div class="flex gap-3">
+        <button id="delete-cancel" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 transition-colors">
+          Cancel
+        </button>
+        <button id="delete-confirm" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+          <span id="delete-text">Delete</span>
+          <svg id="delete-spinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST CONTAINER ============ -->
   <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
+  <!-- ============ FIREBASE MODULE ============ -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    const firebaseConfig = { apiKey: "AIzaSyC5LZc2JsBsCk0sEwG6Z2zwkvruL32fsic", authDomain: "linkhub-cc92b.firebaseapp.com", projectId: "linkhub-cc92b", storageBucket: "linkhub-cc92b.firebasestorage.app", messagingSenderId: "91268082238", appId: "1:91268082238:web:989e158f2eba91a444ff6f" };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC5LZc2JsBsCk0sEwG6Z2zwkvruL32fsic",
+      authDomain: "linkhub-cc92b.firebaseapp.com",
+      projectId: "linkhub-cc92b",
+      storageBucket: "linkhub-cc92b.firebasestorage.app",
+      messagingSenderId: "91268082238",
+      appId: "1:91268082238:web:989e158f2eba91a444ff6f"
+    };
+
     const app = initializeApp(firebaseConfig);
-    window.db = getFirestore(app);
+    window.db         = getFirestore(app);
     window.collection = collection;
-    window.addDoc = addDoc;
-    window.getDocs = getDocs;
-    window.updateDoc = updateDoc;
-    window.deleteDoc = deleteDoc;
-    window.doc = doc;
+    window.addDoc     = addDoc;
+    window.getDocs    = getDocs;
+    window.updateDoc  = updateDoc;
+    window.deleteDoc  = deleteDoc;
+    window.doc        = doc;
   </script>
+
+  <!-- ============ MAIN SCRIPT ============ -->
   <script>
-    // STATE
+    // ============ STATE ============
     let allLinks = [];
     let searchQuery = '';
     let filterMode = 'all';
-    let isAuthenticated = false;
+    let currentSort = 'date'; // 'date' (newest first) | 'alpha' (A–Z)
     let deletingRecord = null;
     let editingRecord = null;
     let searchDebounceTimer = null;
 
-    const defaultConfig = { background_color: '#f8f7fc', surface_color: '#ffffff', text_color: '#1e293b', primary_action_color: '#7c3aed', secondary_action_color: '#94a3b8', font_family: 'DM Sans', font_size: 14, dashboard_title: 'Link Hub Admin', subtitle_text: 'Manage your links', empty_state_text: 'No links yet' };
-
+    // ============ TOAST ============
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const colors = { success: 'bg-emerald-500', error: 'bg-rose-500', info: 'bg-violet-500' };
-      const icons = { success: 'check-circle', error: 'alert-circle', info: 'info' };
+      const icons  = { success: 'check-circle', error: 'alert-circle', info: 'info' };
       const toast = document.createElement('div');
       toast.className = `${colors[type]} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium anim-toast pointer-events-auto`;
       toast.innerHTML = `<i data-lucide="${icons[type]}" class="w-5 h-5 shrink-0"></i><span>${message}</span>`;
       container.appendChild(toast);
-      lucide.createIcons({ nodes: [toast] });
-      setTimeout(() => { toast.style.transition = 'opacity 0.3s, transform 0.3s'; toast.style.opacity = '0'; toast.style.transform = 'translateX(20px)'; setTimeout(() => toast.remove(), 300); }, 2800);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s, transform 0.3s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
     }
 
-    // Access gate
+    // ============ ACCESS GATE ============
     document.getElementById('access-btn').addEventListener('click', () => {
       const code = document.getElementById('access-code').value;
       if (code === '2006') {
-        isAuthenticated = true;
         document.getElementById('access-gate').classList.add('hidden');
         const dash = document.getElementById('dashboard');
         dash.classList.remove('hidden');
         dash.classList.add('anim-fade');
+        lucide.createIcons();
         initDashboard();
       } else {
         const err = document.getElementById('access-error');
@@ -244,16 +528,43 @@
         setTimeout(() => err.classList.add('hidden'), 2500);
       }
     });
-    document.getElementById('access-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('access-btn').click(); });
-    document.getElementById('logout-btn').addEventListener('click', () => { window.location.href = "index.html"; });
 
-    // DOM helpers & optimized rendering
+    document.getElementById('access-code').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('access-btn').click();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // ============ DATA HELPERS ============
     function getFilteredLinks() {
-      return allLinks.filter(link => {
-        const matchSearch = !searchQuery || (link.title || '').toLowerCase().includes(searchQuery) || (link.description || '').toLowerCase().includes(searchQuery) || (link.url || '').toLowerCase().includes(searchQuery);
-        const matchFilter = filterMode === 'all' || (filterMode === 'published' && link.published) || (filterMode === 'draft' && !link.published);
+      const filtered = allLinks.filter(link => {
+        const matchSearch = !searchQuery
+          || (link.title || '').toLowerCase().includes(searchQuery)
+          || (link.description || '').toLowerCase().includes(searchQuery)
+          || (link.url || '').toLowerCase().includes(searchQuery);
+        const matchFilter = filterMode === 'all'
+          || (filterMode === 'published' && link.published)
+          || (filterMode === 'draft' && !link.published);
         return matchSearch && matchFilter;
       });
+
+      filtered.sort((a, b) => {
+        if (currentSort === 'alpha') {
+          return (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base' });
+        }
+        // 'date' (newest first) — default
+        const toMs = (v) => {
+          if (!v) return 0;
+          if (v.seconds) return v.seconds * 1000;          // Firestore Timestamp
+          const t = new Date(v).getTime();                 // string / number / Date
+          return isNaN(t) ? 0 : t;
+        };
+        return toMs(b.createdAt) - toMs(a.createdAt);
+      });
+
+      return filtered;
     }
 
     function updateStats() {
@@ -264,14 +575,21 @@
       document.getElementById('stat-clicks').textContent = totalClicks;
     }
 
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    // ============ CARD RENDERING ============
     function createLinkCardElement(link, index) {
       const card = document.createElement('div');
-      card.className = `link-card bg-white rounded-2xl border border-slate-100 overflow-hidden anim-fade-up`;
+      card.className = 'link-card bg-white rounded-2xl border border-slate-100 overflow-hidden anim-fade-up';
       card.style.animationDelay = `${index * 0.03}s`;
       card.dataset.linkId = link.__backendId;
-      
+
       const innerDiv = document.createElement('div');
-      innerDiv.className = "p-5";
+      innerDiv.className = 'p-5';
       innerDiv.innerHTML = `
         <div class="flex items-start justify-between mb-3">
           <div class="card-emoji w-12 h-12 rounded-xl bg-gradient-to-br from-violet-50 to-purple-100 flex items-center justify-center text-2xl">${escapeHtml(link.thumbnail || '🔗')}</div>
@@ -283,21 +601,23 @@
         <div class="card-categories mb-2 flex flex-wrap gap-1"></div>
         <div class="flex items-center justify-between text-xs text-slate-600 py-2 border-t border-slate-200">
           <span class="card-date">${link.createdAt?.seconds ? new Date(link.createdAt.seconds * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>
-          <span class="flex items-center gap-1"><i data-lucide="click" class="w-3 h-3"></i><span class="card-clicks">${link.clicks || 0}</span> clicks</span>
+          <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3 h-3"></i><span class="card-clicks">${link.clicks || 0}</span> clicks</span>
         </div>
         <div class="flex items-center gap-1">
-          <button data-action="toggle" data-id="${link.__backendId}" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors" title="${link.published ? 'Unpublish' : 'Publish'}"><i data-lucide="${link.published ? 'eye-off' : 'eye'}" class="w-4 h-4 text-slate-400"></i></button>
-          <button data-action="edit" data-id="${link.__backendId}" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors" title="Edit"><i data-lucide="pencil" class="w-4 h-4 text-slate-400"></i></button>
+          <button data-action="toggle" data-id="${link.__backendId}" data-published="${!!link.published}" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors" title="${link.published ? 'Unpublish' : 'Publish'}"><i data-lucide="${link.published ? 'eye-off' : 'eye'}" class="w-4 h-4 text-slate-400"></i></button>
+          <button data-action="edit"   data-id="${link.__backendId}" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors" title="Edit"><i data-lucide="pencil" class="w-4 h-4 text-slate-400"></i></button>
           <button data-action="delete" data-id="${link.__backendId}" class="w-8 h-8 rounded-lg hover:bg-rose-50 flex items-center justify-center transition-colors" title="Delete"><i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i></button>
         </div>
       `;
       card.appendChild(innerDiv);
+
       const categoriesDiv = innerDiv.querySelector('.card-categories');
-      if (link.categories) {
-        categoriesDiv.innerHTML = link.categories.split(',').map(cat => `<span class="text-xs bg-violet-200 text-violet-900 px-2 py-1 rounded-md font-medium">${escapeHtml(cat.trim())}</span>`).join('');
-      } else categoriesDiv.innerHTML = '';
-      
-      // attach events
+      categoriesDiv.innerHTML = link.categories
+        ? link.categories.split(',').filter(c => c.trim()).map(cat =>
+            `<span class="text-xs bg-violet-200 text-violet-900 px-2 py-1 rounded-md font-medium">${escapeHtml(cat.trim())}</span>`
+          ).join('')
+        : '';
+
       card.querySelectorAll('[data-action]').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -305,55 +625,68 @@
           const record = allLinks.find(l => l.__backendId === btn.dataset.id);
           if (!record) return;
           if (action === 'toggle') togglePublish(record);
-          if (action === 'edit') openEditModal(record);
+          if (action === 'edit')   openEditModal(record);
           if (action === 'delete') openDeleteModal(record);
         });
       });
+
       return card;
     }
 
     function updateCardContentFast(card, link) {
       if (!card) return;
+
       const emojiDiv = card.querySelector('.card-emoji');
       if (emojiDiv) emojiDiv.textContent = link.thumbnail || '🔗';
+
       const statusSpan = card.querySelector('.card-status');
       if (statusSpan) {
         statusSpan.textContent = link.published ? 'Published' : 'Draft';
         statusSpan.className = `card-status text-xs font-medium px-2.5 py-1 rounded-full ${link.published ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-200 text-amber-900'}`;
       }
+
       const titleEl = card.querySelector('.card-title');
       if (titleEl) titleEl.textContent = link.title || 'Untitled';
+
       const urlEl = card.querySelector('.card-url');
       if (urlEl) urlEl.textContent = link.url || '';
+
       const descEl = card.querySelector('.card-description');
       if (descEl) descEl.textContent = link.description || 'No description';
+
       const categoriesDiv = card.querySelector('.card-categories');
       if (categoriesDiv) {
-        categoriesDiv.innerHTML = link.categories ? link.categories.split(',').map(cat => `<span class="text-xs bg-violet-200 text-violet-900 px-2 py-1 rounded-md font-medium">${escapeHtml(cat.trim())}</span>`).join('') : '';
+        categoriesDiv.innerHTML = link.categories
+          ? link.categories.split(',').filter(c => c.trim()).map(cat =>
+              `<span class="text-xs bg-violet-200 text-violet-900 px-2 py-1 rounded-md font-medium">${escapeHtml(cat.trim())}</span>`
+            ).join('')
+          : '';
       }
+
       const dateSpan = card.querySelector('.card-date');
-      if (dateSpan && link.createdAt?.seconds) dateSpan.textContent = new Date(link.createdAt.seconds * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      if (dateSpan && link.createdAt?.seconds) {
+        dateSpan.textContent = new Date(link.createdAt.seconds * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+
       const clicksSpan = card.querySelector('.card-clicks');
       if (clicksSpan) clicksSpan.textContent = link.clicks || 0;
+
       const toggleButton = card.querySelector('[data-action="toggle"]');
-
-      if (toggleButton) {
-        toggleButton.innerHTML = `
-          <i data-lucide="${link.published ? 'eye-off' : 'eye'}"
-            class="w-4 h-4 text-slate-400"></i>
-        `;
-
+      if (toggleButton && toggleButton.dataset.published !== String(!!link.published)) {
+        toggleButton.dataset.published = String(!!link.published);
+        toggleButton.innerHTML = `<i data-lucide="${link.published ? 'eye-off' : 'eye'}" class="w-4 h-4 text-slate-400"></i>`;
         toggleButton.title = link.published ? 'Unpublish' : 'Publish';
       }
-      lucide.createIcons({ nodes: [card] });
     }
 
     function renderLinks() {
-      const grid = document.getElementById('links-grid');
+      const grid    = document.getElementById('links-grid');
       const loading = document.getElementById('loading-state');
-      const empty = document.getElementById('empty-state');
+      const empty   = document.getElementById('empty-state');
+
       loading.classList.add('hidden');
       const filtered = getFilteredLinks();
+
       if (allLinks.length === 0) {
         grid.classList.add('hidden');
         empty.classList.remove('hidden');
@@ -361,33 +694,112 @@
         return;
       }
       empty.classList.add('hidden');
+
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12"><p class="text-slate-400 text-sm">No links match your search or filter.</p></div>`;
         grid.classList.remove('hidden');
         updateStats();
         return;
       }
+
       grid.classList.remove('hidden');
-      const existingCards = new Map([...grid.children].map(el => [el.dataset.linkId, el]));
+
+      // Remove the "no results" placeholder if it's still there
+      const placeholder = grid.querySelector('.col-span-full');
+      if (placeholder) placeholder.remove();
+
+      const existingCards = new Map(
+        [...grid.children].filter(el => el.dataset.linkId).map(el => [el.dataset.linkId, el])
+      );
       const newIds = new Set(filtered.map(l => l.__backendId));
-      existingCards.forEach((el, id) => { if (!newIds.has(id)) el.remove(); });
+
+      existingCards.forEach((el, id) => {
+        if (!newIds.has(id)) el.remove();
+      });
+
       filtered.forEach((link, i) => {
         const id = link.__backendId;
         if (existingCards.has(id)) {
           updateCardContentFast(existingCards.get(id), link);
         } else {
-          const card = createLinkCardElement(link, i);
-          grid.appendChild(card);
+          grid.appendChild(createLinkCardElement(link, i));
         }
       });
+
+      // Ensure DOM order matches the current sort order — with smooth FLIP animation
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // FLIP step 1 — capture FIRST positions of cards that will survive the reorder
+      const firstRects = new Map();
+      if (!prefersReducedMotion) {
+        existingCards.forEach((el, id) => {
+          if (newIds.has(id)) firstRects.set(id, el.getBoundingClientRect());
+        });
+      }
+
+      // Reorder in the DOM
+      filtered.forEach((link) => {
+        const el = grid.querySelector(`[data-link-id="${link.__backendId}"]`);
+        if (el) grid.appendChild(el);
+      });
+
+      // FLIP steps 2–4 — animate from old position to new position
+      if (!prefersReducedMotion) {
+        firstRects.forEach((first, id) => {
+          const el = existingCards.get(id);
+          if (!el || !el.isConnected) return;
+          const last = el.getBoundingClientRect();
+          const dx = first.left - last.left;
+          const dy = first.top - last.top;
+          if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+
+          el.classList.remove('anim-fade-up');   // prevent entry animation from interfering
+          el.style.transition = 'none';
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+
+          requestAnimationFrame(() => {
+            el.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            el.style.transform = '';
+            const cleanup = () => {
+              el.style.transition = '';
+              el.style.transform = '';
+            };
+            el.addEventListener('transitionend', cleanup, { once: true });
+            setTimeout(cleanup, 600);            // safety net
+          });
+        });
+      }
+
       updateStats();
-      lucide.createIcons({ nodes: [grid] });
+
+      // Only rescan for icons if there are unprocessed <i data-lucide> elements
+      if (grid.querySelector('i[data-lucide]')) {
+        lucide.createIcons();
+      }
     }
 
-    // modal logic
-    function openModal() { document.getElementById('link-modal').classList.remove('hidden'); document.getElementById('link-modal').classList.add('flex'); }
-    function closeModal() { document.getElementById('link-modal').classList.add('hidden'); document.getElementById('link-modal').classList.remove('flex'); resetForm(); }
-    function resetForm() { document.getElementById('link-form').reset(); document.getElementById('editing-id').value = ''; document.getElementById('modal-title').textContent = 'Add New Link'; document.getElementById('submit-text').textContent = 'Add Link'; setToggle(false); updatePreview(); editingRecord = null; }
+    // ============ LINK MODAL ============
+    function openModal() {
+      const modal = document.getElementById('link-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      const modal = document.getElementById('link-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resetForm();
+    }
+    function resetForm() {
+      document.getElementById('link-form').reset();
+      document.getElementById('editing-id').value = '';
+      document.getElementById('modal-title').textContent = 'Add New Link';
+      document.getElementById('submit-text').textContent = 'Add Link';
+      setToggle(false);
+      editingRecord = null;
+      updatePreview();
+      checkEmojiDuplicate();
+    }
     function openEditModal(link) {
       editingRecord = link;
       document.getElementById('modal-title').textContent = 'Edit Link';
@@ -400,97 +812,272 @@
       document.getElementById('editing-id').value = link.__backendId;
       setToggle(!!link.published);
       updatePreview();
+      checkEmojiDuplicate();
       openModal();
     }
+
     const publishToggle = document.getElementById('publish-toggle');
-    function setToggle(on) { publishToggle.dataset.on = on ? 'true' : 'false'; const thumb = publishToggle.querySelector('.toggle-thumb'); if (on) { publishToggle.classList.remove('bg-slate-200'); publishToggle.classList.add('bg-violet-500'); thumb.style.transform = 'translateX(20px)'; } else { publishToggle.classList.add('bg-slate-200'); publishToggle.classList.remove('bg-violet-500'); thumb.style.transform = 'translateX(0)'; } }
-    publishToggle.addEventListener('click', () => { setToggle(publishToggle.dataset.on !== 'true'); });
-    function updatePreview() { document.getElementById('preview-title').textContent = document.getElementById('link-title-input').value || 'Link Title'; document.getElementById('preview-desc').textContent = document.getElementById('link-desc-input').value || 'Description will appear here'; document.getElementById('preview-thumb').textContent = document.getElementById('link-thumb-input').value || '🔗'; }
-    document.getElementById('link-title-input').addEventListener('input', updatePreview); document.getElementById('link-desc-input').addEventListener('input', updatePreview); document.getElementById('link-thumb-input').addEventListener('input', updatePreview);
+    function setToggle(on) {
+      publishToggle.dataset.on = on ? 'true' : 'false';
+      const thumb = publishToggle.querySelector('.toggle-thumb');
+      if (on) {
+        publishToggle.classList.remove('bg-slate-200');
+        publishToggle.classList.add('bg-violet-500');
+        thumb.style.transform = 'translateX(20px)';
+      } else {
+        publishToggle.classList.add('bg-slate-200');
+        publishToggle.classList.remove('bg-violet-500');
+        thumb.style.transform = 'translateX(0)';
+      }
+    }
+    publishToggle.addEventListener('click', () => {
+      setToggle(publishToggle.dataset.on !== 'true');
+    });
+
+    function updatePreview() {
+      document.getElementById('preview-title').textContent = document.getElementById('link-title-input').value || 'Link Title';
+      document.getElementById('preview-desc').textContent = document.getElementById('link-desc-input').value || 'Description will appear here';
+      document.getElementById('preview-thumb').textContent = document.getElementById('link-thumb-input').value || '🔗';
+    }
+
+    function checkEmojiDuplicate() {
+      const input = document.getElementById('link-thumb-input');
+      const hint  = document.getElementById('link-thumb-hint');
+      if (!input || !hint) return;
+      const emoji = input.value.trim() || '🔗';
+      const editingId = editingRecord ? editingRecord.__backendId : null;
+      const dup = allLinks.find(l => l.__backendId !== editingId && (l.thumbnail || '🔗') === emoji);
+      if (dup) {
+        input.classList.add('border-rose-400');
+        input.classList.remove('border-slate-200');
+        hint.textContent = `⚠ "${emoji}" is already used by "${dup.title || 'Untitled'}"`;
+        hint.className = 'text-xs text-rose-500 mt-1';
+      } else {
+        input.classList.remove('border-rose-400');
+        input.classList.add('border-slate-200');
+        hint.textContent = 'Enter an emoji for the link thumbnail';
+        hint.className = 'text-xs text-slate-400 mt-1';
+      }
+    }
+
+    document.getElementById('link-title-input').addEventListener('input', updatePreview);
+    document.getElementById('link-desc-input').addEventListener('input', updatePreview);
+    document.getElementById('link-thumb-input').addEventListener('input', () => {
+      updatePreview();
+      checkEmojiDuplicate();
+    });
+
     document.getElementById('add-link-btn').addEventListener('click', () => { resetForm(); openModal(); });
     document.getElementById('empty-add-btn').addEventListener('click', () => { resetForm(); openModal(); });
     document.getElementById('modal-close').addEventListener('click', closeModal);
     document.getElementById('modal-cancel').addEventListener('click', closeModal);
-    document.getElementById('link-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
-    
-    function openDeleteModal(link) { deletingRecord = link; document.getElementById('delete-link-name').textContent = `"${link.title || 'Untitled'}" will be permanently deleted.`; const modal = document.getElementById('delete-modal'); modal.classList.remove('hidden'); modal.classList.add('flex'); }
-    function closeDeleteModal() { const modal = document.getElementById('delete-modal'); modal.classList.add('hidden'); modal.classList.remove('flex'); deletingRecord = null; }
-    document.getElementById('delete-cancel').addEventListener('click', closeDeleteModal);
-    document.getElementById('delete-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeDeleteModal(); });
+    document.getElementById('link-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
 
-    // CRUD with NO artificial delay (removed 800ms)
+    // ============ DELETE MODAL ============
+    function openDeleteModal(link) {
+      deletingRecord = link;
+      document.getElementById('delete-link-name').textContent = `"${link.title || 'Untitled'}" will be permanently deleted.`;
+      const modal = document.getElementById('delete-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeDeleteModal() {
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      deletingRecord = null;
+    }
+    document.getElementById('delete-cancel').addEventListener('click', closeDeleteModal);
+    document.getElementById('delete-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeDeleteModal();
+    });
+
+    // ============ CRUD ============
     document.getElementById('link-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.getElementById('modal-submit');
-      const spinner = document.getElementById('submit-spinner');
-      const textSpan = document.getElementById('submit-text');
+      const spinner   = document.getElementById('submit-spinner');
+      const textSpan  = document.getElementById('submit-text');
+
+      // Block duplicate emojis
+      const rawEmoji = document.getElementById('link-thumb-input').value.trim();
+      const emoji = rawEmoji || '🔗';
+      const editingId = editingRecord ? editingRecord.__backendId : null;
+      const duplicate = allLinks.find(l =>
+        l.__backendId !== editingId && (l.thumbnail || '🔗') === emoji
+      );
+      if (duplicate) {
+        showToast(`Emoji "${emoji}" is already used by "${duplicate.title || 'Untitled'}". Pick a different one.`, 'error');
+        document.getElementById('link-thumb-input').focus();
+        return;
+      }
+
       submitBtn.disabled = true;
       spinner.classList.remove('hidden');
       textSpan.textContent = editingRecord ? 'Saving...' : 'Adding...';
-      
+
       const data = {
-        title: document.getElementById('link-title-input').value.trim(),
-        url: document.getElementById('link-url-input').value.trim(),
-        thumbnail: document.getElementById('link-thumb-input').value.trim() || '🔗',
+        title:       document.getElementById('link-title-input').value.trim(),
+        url:         document.getElementById('link-url-input').value.trim(),
+        thumbnail:   emoji,
         description: document.getElementById('link-desc-input').value.trim(),
-        categories: document.getElementById('link-categories-input').value.trim(),
-        published: publishToggle.dataset.on === 'true',
+        categories:  document.getElementById('link-categories-input').value.trim(),
+        published:   publishToggle.dataset.on === 'true',
       };
+
+      const isEditing = !!editingRecord;
       try {
-        if (editingRecord) {
-          await updateDoc(doc(db, "links", editingRecord.__backendId), data);
+        if (isEditing) {
+          await updateDoc(doc(db, 'links', editingRecord.__backendId), data);
           const idx = allLinks.findIndex(l => l.__backendId === editingRecord.__backendId);
           if (idx !== -1) allLinks[idx] = { ...editingRecord, ...data };
           showToast('Link updated successfully!');
         } else {
-          if (allLinks.length >= 999) { showToast('Maximum limit of 999 links reached.', 'error'); submitBtn.disabled = false; spinner.classList.add('hidden'); textSpan.textContent = 'Add Link'; return; }
-          const docRef = await addDoc(collection(db, "links"), { ...data, clicks: 0, createdAt: new Date() });
+          if (allLinks.length >= 999) {
+            showToast('Maximum limit of 999 links reached.', 'error');
+            return;
+          }
+          const docRef = await addDoc(collection(db, 'links'), { ...data, clicks: 0, createdAt: new Date() });
           allLinks.push({ __backendId: docRef.id, ...data, clicks: 0, createdAt: { seconds: Math.floor(Date.now() / 1000) } });
           showToast('Link added successfully!');
         }
-      } catch(err) { showToast('Operation failed', 'error'); } finally {
+      } catch (err) {
+        console.error(err);
+        showToast('Operation failed', 'error');
+      } finally {
         submitBtn.disabled = false;
         spinner.classList.add('hidden');
-        textSpan.textContent = editingRecord ? 'Save Changes' : 'Add Link';
+        textSpan.textContent = isEditing ? 'Save Changes' : 'Add Link';
         renderLinks();
         closeModal();
       }
     });
-    
+
     document.getElementById('delete-confirm').addEventListener('click', async () => {
       if (!deletingRecord) return;
-      await deleteDoc(doc(db, "links", deletingRecord.__backendId));
-      allLinks = allLinks.filter(l => l.__backendId !== deletingRecord.__backendId);
-      showToast('Link deleted.', 'info');
-      renderLinks();
-      closeDeleteModal();
+      const btn     = document.getElementById('delete-confirm');
+      const spinner = document.getElementById('delete-spinner');
+      const text    = document.getElementById('delete-text');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      text.textContent = 'Deleting...';
+      try {
+        await deleteDoc(doc(db, 'links', deletingRecord.__backendId));
+        allLinks = allLinks.filter(l => l.__backendId !== deletingRecord.__backendId);
+        showToast('Link deleted.', 'info');
+        renderLinks();
+        closeDeleteModal();
+      } catch (err) {
+        console.error(err);
+        showToast('Delete failed', 'error');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        text.textContent = 'Delete';
+      }
     });
-    
+
     async function togglePublish(link) {
       const newStatus = !link.published;
-      await updateDoc(doc(db, "links", link.__backendId), { published: newStatus });
-      const idx = allLinks.findIndex(l => l.__backendId === link.__backendId);
-      if (idx !== -1) allLinks[idx].published = newStatus;
-      showToast(newStatus ? 'Link published!' : 'Link unpublished.', 'info');
-      renderLinks();
+      try {
+        await updateDoc(doc(db, 'links', link.__backendId), { published: newStatus });
+        const idx = allLinks.findIndex(l => l.__backendId === link.__backendId);
+        if (idx !== -1) allLinks[idx].published = newStatus;
+        showToast(newStatus ? 'Link published!' : 'Link unpublished.', 'info');
+        renderLinks();
+      } catch (err) {
+        console.error(err);
+        showToast('Update failed', 'error');
+      }
     }
-    
-    // DEBOUNCED search for fast typing response
+
+    // ============ SEARCH & FILTER ============
     document.getElementById('search-input').addEventListener('input', (e) => {
       if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(() => { searchQuery = e.target.value.toLowerCase(); renderLinks(); }, 150);
+      searchDebounceTimer = setTimeout(() => {
+        searchQuery = e.target.value.toLowerCase();
+        renderLinks();
+      }, 150);
     });
-    document.getElementById('filter-select').addEventListener('change', (e) => { filterMode = e.target.value; renderLinks(); });
-    
-    async function initDashboard() {
-      const querySnapshot = await getDocs(collection(db, "links"));
-      allLinks = [];
-      querySnapshot.forEach((docSnap) => { allLinks.push({ __backendId: docSnap.id, ...docSnap.data() }); });
+    document.getElementById('filter-select').addEventListener('change', (e) => {
+      filterMode = e.target.value;
       renderLinks();
+    });
+
+    // --- Sort button (cycles: Newest ⇄ A–Z) ---
+    const sortBtn   = document.getElementById('sort-btn');
+    const sortLabel = document.getElementById('sort-label');
+    const sortModes  = ['date', 'alpha'];
+    const sortLabels = { date: 'Newest', alpha: 'A–Z' };
+    const sortToasts = { date: 'Sorted: newest first', alpha: 'Sorted A → Z' };
+
+    function updateSortButton() {
+      sortLabel.textContent = sortLabels[currentSort];
+      sortBtn.setAttribute('aria-label', `Sort: ${sortLabels[currentSort]} (click to change)`);
     }
-    
-    window.addEventListener("load", () => { lucide.createIcons(); });
-    function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
+
+    sortBtn.addEventListener('click', () => {
+      currentSort = sortModes[(sortModes.indexOf(currentSort) + 1) % sortModes.length];
+      updateSortButton();
+      showToast(sortToasts[currentSort]);
+      renderLinks();
+    });
+
+    updateSortButton();
+
+    // ============ SCROLL TO TOP ============
+    const dashboardScroll = document.getElementById('dashboard-scroll');
+    const scrollTopBtn    = document.getElementById('scroll-top-btn');
+
+    function updateScrollTopBtn() {
+      if (!dashboardScroll || !scrollTopBtn) return;
+      scrollTopBtn.classList.toggle('visible', dashboardScroll.scrollTop > 300);
+    }
+
+    if (dashboardScroll) {
+      dashboardScroll.addEventListener('scroll', updateScrollTopBtn, { passive: true });
+    }
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener('click', () => {
+        if (!dashboardScroll) return;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        dashboardScroll.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
+
+    // ============ INIT ============
+    async function initDashboard() {
+      try {
+        const querySnapshot = await getDocs(collection(db, 'links'));
+        allLinks = [];
+        querySnapshot.forEach((docSnap) => {
+          allLinks.push({ __backendId: docSnap.id, ...docSnap.data() });
+        });
+        renderLinks();
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to load links', 'error');
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('empty-state').classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('load', () => lucide.createIcons());
+
+    // ============ KEYBOARD ============
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const deleteModal = document.getElementById('delete-modal');
+      const linkModal   = document.getElementById('link-modal');
+      if (!deleteModal.classList.contains('hidden')) {
+        closeDeleteModal();
+      } else if (!linkModal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
   </script>
 </body>
 </html>
