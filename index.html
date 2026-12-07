@@ -2,7 +2,14 @@
 <html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0b1e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Link Hub">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
   <title>Link Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
@@ -113,6 +120,129 @@
       0% { background-position: 150% center; }
       100% { background-position: -50% center; }
     }
+
+    /* ---------- Search modal ---------- */
+    #search-modal {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #search-modal.search-open {
+      visibility: visible;
+      opacity: 1;
+    }
+    #search-panel {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #search-modal.search-open #search-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .search-result {
+      animation: searchResultIn 0.22s ease-out both;
+    }
+    @keyframes searchResultIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Link popup (mobile bottom sheet / desktop dialog) ---------- */
+    #link-popup {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #link-popup.popup-open { visibility: visible; opacity: 1; }
+
+    #popup-box {
+      transform: translateY(100%);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    #link-popup.popup-open #popup-box { transform: translateY(0); }
+
+    @media (min-width: 640px) {
+      #popup-box {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      }
+      #link-popup.popup-open #popup-box {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ---------- Copy button icon morph ---------- */
+    #popup-copy {
+      transition: background-color 0.3s ease, border-color 0.3s ease,
+                  box-shadow 0.3s ease, color 0.3s ease, transform 0.15s ease;
+    }
+    #popup-copy .copy-icon-slot,
+    #popup-copy .check-icon-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.28s ease,
+                  transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #popup-copy .check-icon-slot {
+      opacity: 0;
+      transform: scale(0.4) rotate(-45deg);
+      color: #34d399;
+    }
+    #popup-copy.copied {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.42);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.15),
+                  0 10px 28px -14px rgba(16, 185, 129, 0.55);
+      color: #34d399;
+    }
+    #popup-copy.copied .copy-icon-slot {
+      opacity: 0;
+      transform: scale(0.4) rotate(45deg);
+    }
+    #popup-copy.copied .check-icon-slot {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* ---------- Install popup ---------- */
+    #install-popup {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    #install-popup.install-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    #install-popup-box {
+      transform: translateY(100%);
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #install-popup.install-open #install-popup-box {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      #install-popup-box {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      }
+      #install-popup.install-open #install-popup-box {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
   </style>
   <script>
     tailwind.config = {
@@ -194,12 +324,15 @@
       <p class="text-gray-600 text-xs mt-1">Add your first link above to get started</p>
     </div>
 
-    <!-- View Toggle -->
-    <div id="view-toggle" class="hidden mb-4 flex justify-center">
+    <!-- View Toggle + Search -->
+    <div id="view-toggle" class="hidden mb-4 flex items-center justify-center gap-2">
       <div class="glass-card bg-white/5 border border-white/10 rounded-xl p-1 flex gap-1">
         <button id="list-view-btn" class="view-btn active px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm text-white bg-white/10 transition-all">☰ List</button>
         <button id="grid-view-btn" class="view-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm text-gray-400 transition-all">⊞ Grid</button>
       </div>
+      <button id="search-btn" class="social-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-card bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/20" aria-label="Search links">
+        <i data-lucide="search" style="width:16px;height:16px;"></i>
+      </button>
     </div>
 
     <!-- Links Container -->
@@ -214,25 +347,159 @@
   </main>
 
   <!-- Toast container -->
-  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 items-center pointer-events-none"></div>
 </div>
 
 <!-- Link Popup -->
-<div id="link-popup" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xl p-4">
-  <div id="popup-box" class="w-full max-w-md mx-4 max-h-[85vh] overflow-y-auto glass-card rounded-3xl p-6 pb-7 animate-fade-up border border-white/10">
-    <div class="flex justify-between items-center mb-4">
-      <h2 id="popup-header" class="text-xl sm:text-lg font-semibold text-white">Link Info</h2>
-      <button onclick="closePopup()" class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-white">✕</button>
+<div id="link-popup" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-xl" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+  <div id="popup-box"
+       class="relative w-full sm:max-w-md max-h-[90dvh] sm:max-h-[85vh] overflow-y-auto glass-card rounded-t-[28px] sm:rounded-[26px] border border-white/[0.12] shadow-[0_-12px_60px_-15px_rgba(0,0,0,0.85)] sm:shadow-2xl"
+       style="background: linear-gradient(180deg, #241846 0%, #1a1035 100%);">
+
+    <!-- Mobile drag handle -->
+    <div class="sm:hidden flex justify-center pt-3">
+      <span class="w-10 h-1 rounded-full bg-white/20"></span>
     </div>
-    <div class="flex items-center gap-4 mb-4">
-      <div id="popup-icon" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-xl"></div>
-      <div class="flex-1">
-        <h3 id="popup-title" class="font-semibold text-white"></h3>
-        <p id="popup-date" class="text-xs text-gray-400"></p>
+
+    <!-- Close -->
+    <button onclick="closePopup()" aria-label="Close"
+            class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-9 h-9 rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/[0.14] active:scale-95 transition-all">
+      <i data-lucide="x" style="width:15px;height:15px;"></i>
+    </button>
+
+    <div class="px-5 sm:px-6 pt-4 sm:pt-6 pb-[calc(24px+env(safe-area-inset-bottom))]">
+      <!-- Icon + title + meta -->
+      <div class="flex items-start gap-3.5 pr-9">
+        <div id="popup-icon"
+             class="flex-shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-white/10 flex items-center justify-center text-2xl sm:text-3xl"></div>
+        <div class="min-w-0 pt-0.5">
+          <h3 id="popup-title" class="text-[17px] sm:text-xl font-semibold text-white leading-snug line-clamp-2"></h3>
+          <div class="flex flex-wrap items-center gap-1.5 mt-2">
+            <span id="popup-domain"
+                  class="max-w-[170px] truncate inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-[10px] font-medium text-indigo-300"></span>
+            <span id="popup-date"
+                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-[10px] text-gray-400"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description block -->
+      <div class="mt-5 rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 sm:p-4">
+        <p class="text-[10px] uppercase tracking-[0.14em] text-gray-500 font-semibold mb-1.5">About this link</p>
+        <p id="popup-desc" class="text-[13.5px] sm:text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-5 flex items-stretch gap-2.5">
+        <a id="popup-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-2xl font-semibold text-sm text-white shadow-lg shadow-indigo-900/40 active:scale-[0.98] transition-transform">
+          <span>Open Link</span>
+          <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+        </a>
+        <button id="popup-copy" type="button" aria-label="Copy link"
+                class="relative w-12 h-12 flex-shrink-0 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/[0.12] active:scale-95">
+          <span class="copy-icon-slot"><i data-lucide="copy" style="width:17px;height:17px;"></i></span>
+          <span class="check-icon-slot"><i data-lucide="check" style="width:17px;height:17px;"></i></span>
+        </button>
       </div>
     </div>
-    <p id="popup-desc" class="text-[15px] leading-relaxed mb-6 text-slate-200"></p>
-    <a id="popup-link" href="#" target="_blank" class="block text-center w-full py-3 rounded-xl font-medium">Open Link</a>
+  </div>
+</div>
+
+<!-- Install Prompt -->
+<div id="install-popup" class="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 bg-black/70 backdrop-blur-xl"
+     role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <div id="install-popup-box"
+       class="relative w-full sm:max-w-sm glass-card rounded-t-[28px] sm:rounded-[26px] border border-white/[0.12] shadow-[0_-12px_60px_-15px_rgba(0,0,0,0.85)] sm:shadow-2xl"
+       style="background: linear-gradient(180deg, #241846 0%, #1a1035 100%);">
+
+    <!-- Mobile drag handle -->
+    <div class="sm:hidden flex justify-center pt-3">
+      <span class="w-10 h-1 rounded-full bg-white/20"></span>
+    </div>
+
+    <div class="px-5 sm:px-6 pt-4 sm:pt-6 pb-[calc(24px+env(safe-area-inset-bottom))]">
+      <!-- App identity -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-white/10 flex items-center justify-center overflow-hidden flex-shrink-0">
+          <img src="/icons/icon-192.png" alt="" class="w-full h-full object-cover"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="min-w-0">
+          <h3 id="install-title" class="text-base font-semibold text-white leading-snug">Install Link Hub</h3>
+          <p class="text-[11px] text-gray-400 mt-0.5">Fast access from your home screen</p>
+        </div>
+      </div>
+
+      <!-- Value props -->
+      <ul class="space-y-2 mb-5">
+        <li class="flex items-center gap-2.5 text-[13px] text-slate-300">
+          <i data-lucide="zap" class="text-indigo-400 flex-shrink-0" style="width:14px;height:14px;"></i>
+          Opens instantly, even offline
+        </li>
+        <li class="flex items-center gap-2.5 text-[13px] text-slate-300">
+          <i data-lucide="smartphone" class="text-indigo-400 flex-shrink-0" style="width:14px;height:14px;"></i>
+          No app store, no download size
+        </li>
+        <li class="flex items-center gap-2.5 text-[13px] text-slate-300">
+          <i data-lucide="bell-off" class="text-indigo-400 flex-shrink-0" style="width:14px;height:14px;"></i>
+          No notifications, no tracking
+        </li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="flex gap-2.5">
+        <button id="install-dismiss"
+                class="flex-1 h-12 rounded-2xl bg-white/[0.06] border border-white/10 text-sm font-medium text-gray-300 hover:bg-white/[0.12] active:scale-[0.98] transition-all">
+          Not now
+        </button>
+        <button id="install-confirm"
+                class="flex-1 h-12 rounded-2xl font-semibold text-sm text-white shadow-lg shadow-indigo-900/40 active:scale-[0.98] transition-transform"
+                style="background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);">
+          Install
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div id="search-modal" class="fixed inset-0 z-[60] flex items-start justify-center p-4 pt-[10vh] bg-black/60 backdrop-blur-xl">
+  <div id="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-input" class="w-full max-w-md glass-card rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+    <!-- Input row -->
+    <!-- Input row -->
+    <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+      <div class="relative flex-1 min-w-0">
+        <!-- Leading search icon -->
+        <i data-lucide="search"
+           class="absolute left-0 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+           style="width:17px;height:17px;"></i>
+
+        <!-- Input -->
+        <input id="search-input" type="text" placeholder="Search links..." autocomplete="off" spellcheck="false"
+               class="w-full bg-transparent outline-none border-none text-sm text-white placeholder-gray-500 py-1 pl-7 pr-8" />
+
+        <!-- Clear (only when typing) -->
+        <button id="search-clear"
+                class="hidden absolute right-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Clear search">
+          <i data-lucide="x-circle" style="width:15px;height:15px;"></i>
+        </button>
+      </div>
+
+      <!-- Close -->
+      <button id="search-close"
+              class="flex-shrink-0 px-2 py-1 rounded-lg text-xs font-medium text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Close search">
+        Close
+      </button>
+    </div>
+    <!-- Results -->
+    <div id="search-results" class="p-2 max-h-[55vh] overflow-y-auto"></div>
+    <div id="search-empty" class="hidden px-6 py-10 text-center">
+      <p class="text-sm text-gray-500">No links found</p>
+      <p class="text-xs text-gray-600 mt-1">Try a different keyword</p>
+    </div>
   </div>
 </div>
 
@@ -510,46 +777,111 @@ function renderLinks(data) {
     });
     
     lucide.createIcons();
-    
+
+    // Keep open search results in sync with live updates
+    if (document.getElementById('search-modal').classList.contains('search-open')) {
+      renderSearchResults(document.getElementById('search-input').value);
+    }
+
     // Restore scroll position after rendering
     restoreScrollPosition();
   }
 
-  // --- Popup logic (FIXED: tracking + no double navigation) ---
+  // --- Popup logic ---
+  let copyResetTimer = null;
   window.openPopup = function(link) {
     saveScrollPosition();
-    const popup = document.getElementById("link-popup");
+
+    const popup    = document.getElementById("link-popup");
+    const linkBtn  = document.getElementById("popup-link");
+    const domainEl = document.getElementById("popup-domain");
+    const dateEl   = document.getElementById("popup-date");
+
+    // Thumbnail
+    const idx = allLinks.findIndex(l => l.id === link.id);
+    document.getElementById("popup-icon").textContent = getEmoji(link.thumbnail, idx < 0 ? 0 : idx);
+
+    // Title + description
     document.getElementById("popup-title").textContent = link.title || "Untitled";
-    document.getElementById("popup-desc").textContent = link.description || "No description";
-    document.getElementById("popup-icon").textContent = link.thumbnail || "🔗";
+    document.getElementById("popup-desc").textContent = link.description || "No description provided for this link.";
 
-    let date = "";
+    // Domain chip
+    let domain = "";
+    try { domain = new URL(link.url).hostname.replace(/^www\./, ""); } catch (err) { domain = ""; }
+    if (domain) { domainEl.textContent = domain; domainEl.style.display = ""; }
+    else { domainEl.style.display = "none"; }
+
+    // Date chip
+    let date = null;
     if (link.createdAt) {
-      if (link.createdAt.seconds) date = new Date(link.createdAt.seconds * 1000);
-      else date = new Date(link.createdAt);
+      date = link.createdAt.seconds ? new Date(link.createdAt.seconds * 1000) : new Date(link.createdAt);
+      if (isNaN(date.getTime())) date = null;
     }
-    document.getElementById("popup-date").textContent = date ? date.toLocaleDateString() : "";
+    if (date) {
+      dateEl.textContent = date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      dateEl.style.display = "";
+    } else {
+      dateEl.style.display = "none";
+    }
 
-    const linkBtn = document.getElementById("popup-link");
+    // CTA
     linkBtn.href = link.url || "#";
     linkBtn.target = "_blank";
-    // Remove previous onclick to avoid multiple bindings
     linkBtn.onclick = function() {
       saveScrollPosition();
       trackClick(link.id);
     };
-    popup.classList.remove("hidden");
-    popup.classList.add("flex");
+
+    // Reset copy button state each time the popup opens
+    const copyBtn = document.getElementById("popup-copy");
+    copyBtn.classList.remove("copied");
+    copyBtn.setAttribute("aria-label", "Copy link");
+    clearTimeout(copyResetTimer);
+
+    popup.classList.add("popup-open");
+    lucide.createIcons();
   };
 
   window.closePopup = function() {
-    const popup = document.getElementById("link-popup");
-    popup.classList.remove("flex");
-    popup.classList.add("hidden");
+    document.getElementById("link-popup").classList.remove("popup-open");
   };
 
+  // Tap the backdrop to close
   document.getElementById("link-popup").addEventListener("click", (e) => {
     if (e.target.id === "link-popup") closePopup();
+  });
+
+  // Escape closes the popup
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (searchModal.classList.contains("search-open")) { closeSearch(); return; }
+    if (installPopup.classList.contains("install-open")) {
+      installPopup.classList.remove("install-open");
+      installPopupDismissed = true;
+      sessionStorage.setItem("install_popup_dismissed", "1");
+    }
+  });
+
+  // Copy link button — morphs to checkmark + toast
+  document.getElementById("popup-copy").addEventListener("click", async () => {
+    const btn = document.getElementById("popup-copy");
+    const url = document.getElementById("popup-link").getAttribute("href") || "";
+    if (!url || url === "#") { showToast("No link to copy", "error"); return; }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", "Copied");
+      showToast("Link copied");
+
+      clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.setAttribute("aria-label", "Copy link");
+      }, 1800);
+    } catch (err) {
+      showToast("Couldn't copy link", "error");
+    }
   });
 
   // --- Apply visual config ---
@@ -582,23 +914,19 @@ function renderLinks(data) {
 
     const popupBox = document.getElementById("popup-box");
     const popupBtn = document.getElementById("popup-link");
-    const popupHeader = document.getElementById("popup-header");
     const popupTitle = document.getElementById("popup-title");
     const popupDesc = document.getElementById("popup-desc");
-    const popupDate = document.getElementById("popup-date");
 
     if (popupBox) {
-      popupBox.style.background = c.surface_color;
+      popupBox.style.background = `linear-gradient(180deg, ${adjustColor(c.surface_color, 16)} 0%, ${c.surface_color} 100%)`;
       popupBox.style.color = c.text_color;
     }
-
-    if (popupHeader) popupHeader.style.color = c.text_color;
     if (popupTitle) popupTitle.style.color = c.text_color;
     if (popupDesc) popupDesc.style.color = "#cbd5e1";
-    if (popupDate) popupDate.style.color = "#94a3b8";
 
     if (popupBtn) {
-      popupBtn.style.background = c.primary_action_color;
+      popupBtn.style.background = `linear-gradient(135deg, ${c.primary_action_color} 0%, ${c.secondary_action_color} 100%)`;
+      popupBtn.style.boxShadow = `0 12px 30px -14px ${c.primary_action_color}`;
       popupBtn.style.color = "#ffffff";
     }
   }
@@ -632,10 +960,193 @@ function renderLinks(data) {
   listBtn.addEventListener("click", () => { currentView = "list"; updateViewButtons(); renderLinks(allLinks); });
   gridBtn.addEventListener("click", () => { currentView = "grid"; updateViewButtons(); renderLinks(allLinks); });
 
+  // --- Search ---
+  const searchModal   = document.getElementById('search-modal');
+  const searchInput   = document.getElementById('search-input');
+  const searchClear   = document.getElementById('search-clear');
+  const searchResults = document.getElementById('search-results');
+  const searchEmpty   = document.getElementById('search-empty');
+
+  function openSearch() {
+    searchModal.classList.add('search-open');
+    searchInput.value = '';
+    searchClear.classList.add('hidden');
+    renderSearchResults('');
+    setTimeout(() => searchInput.focus(), 150);
+  }
+
+  function closeSearch() {
+    searchModal.classList.remove('search-open');
+    searchInput.blur();
+  }
+
+  function renderSearchResults(query) {
+    const q = query.trim().toLowerCase();
+    const published = allLinks.filter(l => l.published);
+
+    const matches = q
+      ? published.filter(l =>
+          (l.title || '').toLowerCase().includes(q) ||
+          (l.description || '').toLowerCase().includes(q) ||
+          (l.url || '').toLowerCase().includes(q)
+        )
+      : published;
+
+    searchResults.innerHTML = '';
+
+    if (matches.length === 0) {
+      searchEmpty.classList.remove('hidden');
+      return;
+    }
+    searchEmpty.classList.add('hidden');
+
+    matches.forEach((link, i) => {
+      const row = document.createElement('button');
+      row.className = 'search-result w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 text-left transition-colors';
+      row.style.animationDelay = `${Math.min(i * 25, 200)}ms`;
+      row.innerHTML = `
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-white/[0.06] flex items-center justify-center text-base flex-shrink-0">${getEmoji(link.thumbnail, i)}</span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-sm font-medium text-white truncate">${escapeHtml(link.title || 'Untitled')}</span>
+          <span class="block text-xs text-gray-400 truncate">${escapeHtml(link.description || link.url || '')}</span>
+        </span>
+        <span class="text-gray-500 flex-shrink-0 text-sm">↗</span>
+      `;
+      row.addEventListener('click', () => {
+        closeSearch();
+        setTimeout(() => openPopup(link), 180);
+      });
+      searchResults.appendChild(row);
+    });
+  }
+
+  document.getElementById('search-btn').addEventListener('click', openSearch);
+  document.getElementById('search-close').addEventListener('click', closeSearch);
+
+  searchInput.addEventListener('input', () => {
+    searchClear.classList.toggle('hidden', searchInput.value.length === 0);
+    renderSearchResults(searchInput.value);
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.add('hidden');
+    renderSearchResults('');
+    searchInput.focus();
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = searchResults.querySelector('.search-result');
+      if (first) first.click();
+    }
+  });
+
+  searchModal.addEventListener('click', (e) => {
+    if (e.target === searchModal) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchModal.classList.contains('search-open')) closeSearch();
+  });
+
   // Initialise
   updateViewButtons();
   applyConfig(defaultConfig);
+  lucide.createIcons();   // renders search button + modal icons
   loadLinks();
+
+  // --- Register Service Worker ---
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => {
+        console.warn("SW registration failed:", err);
+      });
+    });
+  }
+
+  // --- PWA Install Prompt ---
+  let deferredInstallPrompt = null;
+  let installPopupDismissed = false;
+
+  const installPopup      = document.getElementById("install-popup");
+  const installConfirmBtn = document.getElementById("install-confirm");
+  const installDismissBtn = document.getElementById("install-dismiss");
+
+  // Show our custom popup instead of the browser's default banner.
+  // This listener only fires in Chromium browsers when the PWA is installable.[reference:3]
+  let installShowTimer = null;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    // Chrome logs "banner not shown" unless something swallows userChoice.
+    // Attaching an empty catch silences it without changing behaviour.
+    event.userChoice?.catch(() => {});
+    if (!installPopupDismissed) {
+      clearTimeout(installShowTimer);
+      installShowTimer = setTimeout(() => {
+        installPopup.classList.add("install-open");
+      }, 1500);
+    }
+  });
+
+  // "Install" button → trigger the saved prompt
+  installConfirmBtn.addEventListener("click", async () => {
+    installPopup.classList.remove("install-open");
+    if (!deferredInstallPrompt) return;
+
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    console.log("Install choice:", outcome);
+    deferredInstallPrompt = null;       // the prompt can only be used once
+  });
+
+  // "Not now" button → close and don't nag again this session
+  installDismissBtn.addEventListener("click", () => {
+    installPopup.classList.remove("install-open");
+    installPopupDismissed = true;
+    sessionStorage.setItem("install_popup_dismissed", "1");
+  });
+
+  // Tap the backdrop to dismiss
+  installPopup.addEventListener("click", (e) => {
+    if (e.target === installPopup) {
+      installPopup.classList.remove("install-open");
+      installPopupDismissed = true;
+      sessionStorage.setItem("install_popup_dismissed", "1");
+    }
+  });
+
+  // If the user installed the app, clean up
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installPopup.classList.remove("install-open");
+    showToast("Link Hub installed");
+  });
+
+  // Respect a previous dismissal in this session
+  if (sessionStorage.getItem("install_popup_dismissed") === "1") {
+    installPopupDismissed = true;
+  }
+
+  lucide.createIcons(); // render the install popup icons
+
+  // --- Lock page scroll while any modal is open ---
+  const appWrapper = document.getElementById('app-wrapper');
+  function syncScrollLock() {
+    const anyOpen =
+      document.getElementById('link-popup').classList.contains('popup-open') ||
+      document.getElementById('search-modal').classList.contains('search-open') ||
+      document.getElementById('install-popup').classList.contains('install-open');
+    appWrapper.style.overflow = anyOpen ? 'hidden' : '';
+  }
+  const scrollLockObserver = new MutationObserver(syncScrollLock);
+  ['link-popup', 'search-modal', 'install-popup'].forEach((id) => {
+    scrollLockObserver.observe(document.getElementById(id), {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  });
 </script>
 </body>
 </html>
