@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Link Hub">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
   <title>Link Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
@@ -422,7 +422,7 @@
       <!-- App identity -->
       <div class="flex items-center gap-3.5 mb-5">
         <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-white/10 flex items-center justify-center overflow-hidden flex-shrink-0">
-          <img src="/icons/icon-192.png" alt="" class="w-full h-full object-cover"
+          <img src="./icons/icon-192.png" alt="" class="w-full h-full object-cover"
                onerror="this.style.display='none'">
         </div>
         <div class="min-w-0">
@@ -1059,9 +1059,11 @@ function renderLinks(data) {
   // --- Register Service Worker ---
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch((err) => {
-        console.warn("SW registration failed:", err);
-      });
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch((err) => {
+          console.warn("SW registration failed:", err);
+        });
     });
   }
 
