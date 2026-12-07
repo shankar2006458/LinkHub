@@ -243,6 +243,101 @@
         transform: translateY(0) scale(1);
       }
     }
+
+    /* ---------- Scroll to top button ---------- */
+    #scroll-top-btn {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px) scale(0.9);
+      transition: opacity 0.28s ease,
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.28s ease;
+    }
+    #scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ---------- Animated background ---------- */
+    @keyframes bgDrift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    #app-wrapper {
+      background-size: 200% 200% !important;
+      animation: bgDrift 18s ease-in-out infinite;
+    }
+
+    /* ---------- Skeleton loader ---------- */
+    .skeleton-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+    }
+    .skeleton-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        transparent 100%
+      );
+      animation: skeletonSweep 1.6s ease-in-out infinite;
+    }
+    @keyframes skeletonSweep {
+      100% { transform: translateX(100%); }
+    }
+    .skeleton-block {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 0.5rem;
+    }
+    .skeleton-pill {
+      position: relative;
+      overflow: hidden;
+    }
+    .skeleton-pill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 50%, transparent 100%);
+      animation: skeletonSweep 1.6s ease-in-out infinite;
+    }
+
+    /* ---------- View toggle (List/Grid + Search + Sort) reveal ---------- */
+    #view-toggle {
+      max-height: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  margin-bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.28s ease,
+                  transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #view-toggle.toolbar-visible {
+      max-height: 96px;
+      margin-bottom: 1rem;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #app-wrapper { animation: none !important; }
+      .skeleton-card::after { animation: none !important; }
+      .skeleton-pill::after { animation: none !important; }
+      #view-toggle { transition: none !important; }
+    }
   </style>
   <script>
     tailwind.config = {
@@ -269,7 +364,7 @@
   
   <main class="relative z-10 w-full max-w-2xl mx-auto px-5 py-10 pb-16">
     <!-- Profile Section -->
-    <header class="text-center mb-10 animate-fade-up" style="animation-delay: 0.1s;">
+    <header class="text-center mb-5 animate-fade-up" style="animation-delay: 0.1s;">
       <div class="flex justify-center mb-5">
         <div class="profile-ring">
           <div class="profile-ring">
@@ -279,6 +374,25 @@
       </div>
       <h1 id="profile-name" class="text-3xl sm:text-5xl font-bold shiny-text mb-2 font-display tracking-tight"></h1>    
       <p id="profile-bio" class="text-sm text-gray-400 max-w-xs mx-auto leading-relaxed font-light"></p>
+
+      <!-- Link count pill -->
+      <div id="stat-row" class="flex justify-center mt-4">
+        <!-- Skeleton (shown while loading) -->
+        <span id="stat-pill-skeleton"
+              class="skeleton-pill inline-flex items-center gap-2 pl-3 pr-3.5 py-1.5 rounded-full glass-card bg-white/[0.05] border border-white/10">
+          <span class="skeleton-block w-1.5 h-1.5 rounded-full"></span>
+          <span class="skeleton-block h-3 w-4"></span>
+          <span class="skeleton-block h-3 w-7"></span>
+        </span>
+        <!-- Real pill (revealed after load) -->
+        <span id="stat-pill"
+              class="inline-flex items-center gap-2 pl-3 pr-3.5 py-1.5 rounded-full glass-card bg-white/[0.05] border border-white/10 text-[11px] text-gray-400"
+              style="display:none;">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse-ring"></span>
+          <span id="stat-links" class="font-semibold text-white tabular-nums" data-value="0">0</span>
+          <span>links</span>
+        </span>
+      </div>
       
       <nav class="flex justify-center gap-3 mt-5" aria-label="Social links">
         <a id="social-github" href="#" target="_blank" rel="noopener noreferrer" class="social-btn w-10 h-10 rounded-full glass-card bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/20" aria-label="GitHub" style="display:none;">
@@ -305,12 +419,31 @@
     </header>
 
     <!-- Loading State -->
-    <div id="loading-state" class="flex flex-col items-center justify-center py-16">
-      <div class="relative">
-        <div class="w-10 h-10 border-2 border-indigo-500/30 rounded-full animate-spin-slow"></div>
-        <div class="absolute inset-0 w-10 h-10 border-2 border-transparent border-t-indigo-400 rounded-full animate-spin-slow"></div>
+    <div id="loading-state" class="space-y-3" aria-busy="true" aria-label="Loading links">
+      <div class="skeleton-card h-[68px] sm:h-[76px] flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="skeleton-block w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex-shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="skeleton-block h-3.5 w-2/5"></div>
+          <div class="skeleton-block h-2.5 w-3/4"></div>
+        </div>
+        <div class="skeleton-block w-8 h-8 rounded-full flex-shrink-0"></div>
       </div>
-      <p class="text-gray-500 text-sm mt-4 font-light">Loading links...</p>
+      <div class="skeleton-card h-[68px] sm:h-[76px] flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="skeleton-block w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex-shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="skeleton-block h-3.5 w-1/2"></div>
+          <div class="skeleton-block h-2.5 w-2/3"></div>
+        </div>
+        <div class="skeleton-block w-8 h-8 rounded-full flex-shrink-0"></div>
+      </div>
+      <div class="skeleton-card h-[68px] sm:h-[76px] flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="skeleton-block w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex-shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-2">
+          <div class="skeleton-block h-3.5 w-1/3"></div>
+          <div class="skeleton-block h-2.5 w-4/5"></div>
+        </div>
+        <div class="skeleton-block w-8 h-8 rounded-full flex-shrink-0"></div>
+      </div>
     </div>
 
     <!-- Empty State -->
@@ -325,13 +458,17 @@
     </div>
 
     <!-- View Toggle + Search -->
-    <div id="view-toggle" class="hidden mb-4 flex items-center justify-center gap-2">
+    <div id="view-toggle" class="mb-4 flex items-center justify-center gap-2">
       <div class="glass-card bg-white/5 border border-white/10 rounded-xl p-1 flex gap-1">
         <button id="list-view-btn" class="view-btn active px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm text-white bg-white/10 transition-all">☰ List</button>
         <button id="grid-view-btn" class="view-btn px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm text-gray-400 transition-all">⊞ Grid</button>
       </div>
       <button id="search-btn" class="social-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl glass-card bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/20" aria-label="Search links">
         <i data-lucide="search" style="width:16px;height:16px;"></i>
+      </button>
+      <button id="sort-btn" class="social-btn h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl glass-card bg-white/5 border border-white/10 flex items-center justify-center gap-1.5 text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all" aria-label="Sort links">
+        <i data-lucide="arrow-up-down" style="width:16px;height:16px;"></i>
+        <span id="sort-label" class="text-xs sm:text-sm font-medium">Sort</span>
       </button>
     </div>
 
@@ -345,6 +482,13 @@
       </div>
     </footer>
   </main>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top-btn"
+          aria-label="Scroll to top"
+          class="social-btn fixed right-5 bottom-[calc(20px+env(safe-area-inset-bottom))] z-40 w-11 h-11 rounded-full glass-card bg-white/[0.07] border border-white/10 text-gray-300 flex items-center justify-center shadow-lg shadow-black/40 hover:text-white hover:bg-white/[0.14] hover:border-white/20 active:scale-95">
+    <i data-lucide="arrow-up" style="width:18px;height:18px;"></i>
+  </button>
 
   <!-- Toast container -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 items-center pointer-events-none"></div>
@@ -528,6 +672,7 @@
   // --- State ---
   let allLinks = [];
   let currentView = "list";
+  let currentSort = "date"; // "date" (newest) | "alpha" (A–Z)
   let scrollRestoreAttempts = 0;
   const MAX_SCROLL_ATTEMPTS = 10;
 
@@ -615,6 +760,31 @@ window.addEventListener('load', () => {
     setTimeout(() => toast.remove(), 2800);
   }
 
+  // --- Stat counter helpers ---
+  function formatCount(n) {
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1_000)     return (n / 1_000).toFixed(1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+
+  function animateCount(el, to) {
+    if (!el) return;
+    const from = parseInt(el.dataset.value || '0', 10);
+    el.dataset.value = to;
+    if (from === to) { el.textContent = formatCount(to); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = formatCount(to); return;
+    }
+    const dur = 700, start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);   // ease-out cubic
+      el.textContent = formatCount(Math.round(from + (to - from) * eased));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   async function trackClick(linkId) {
     if (!linkId) return;
     try {
@@ -625,11 +795,28 @@ window.addEventListener('load', () => {
   }
 
   // --- Load Links with real-time updates ---
-function loadLinks() {
+  function loadLinks() {
     if (!window.db) { setTimeout(loadLinks, 200); return; }
-    
+
+    // Safety: if nothing arrives in 12s, swap skeleton for empty state
+    setTimeout(() => {
+      const loading = document.getElementById('loading-state');
+      if (loading && !loading.classList.contains('hidden')) {
+        loading.classList.add('hidden');
+        document.getElementById('empty-state').classList.remove('hidden');
+
+        // Fail-safe: stop the pill skeleton from shimmering forever
+        const sk = document.getElementById('stat-pill-skeleton');
+        const rp = document.getElementById('stat-pill');
+        if (sk && rp && sk.style.display !== 'none') {
+          sk.style.display = 'none';
+          rp.style.display = 'inline-flex';
+        }
+      }
+    }, 12000);
+
     let initialLoad = true;
-    
+
     onSnapshot(collection(db, "links"), (snapshot) => {
       const links = [];
       snapshot.forEach(docSnap => { links.push({ id: docSnap.id, ...docSnap.data() }); });
@@ -664,13 +851,34 @@ function renderLinks(data) {
     loadingState.classList.add('hidden');
 
     const published = data.filter(l => l.published);
-    published.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+    published.sort((a, b) => {
+      if (currentSort === "alpha") {
+        return (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" });
+      }
+      // "date" (newest first) — default
+      const toMs = (v) => {
+        if (!v) return 0;
+        if (v.seconds) return v.seconds * 1000;          // Firestore Timestamp
+        const t = new Date(v).getTime();                 // string / number
+        return isNaN(t) ? 0 : t;
+      };
+      return toMs(b.createdAt) - toMs(a.createdAt);
+    });
+
+    // --- Link count: swap skeleton → real pill (once) ---
+    const pillSkeleton = document.getElementById('stat-pill-skeleton');
+    const pillReal     = document.getElementById('stat-pill');
+    if (pillSkeleton && pillReal && pillSkeleton.style.display !== 'none') {
+      pillSkeleton.style.display = 'none';
+      pillReal.style.display = 'inline-flex';
+    }
+    animateCount(document.getElementById('stat-links'), published.length);
 
     if (published.length === 0) {
       container.innerHTML = ""; // Only clear when empty
       container.classList.add('hidden');
       emptyState.classList.remove('hidden');
-      document.getElementById('view-toggle').classList.add('hidden');
+      document.getElementById('view-toggle').classList.remove('toolbar-visible');
       return;
     }
     emptyState.classList.add('hidden');
@@ -681,7 +889,7 @@ function renderLinks(data) {
     } else {
       container.className = "space-y-3";
     }
-    document.getElementById('view-toggle').classList.remove('hidden');
+    document.getElementById('view-toggle').classList.add('toolbar-visible');
 
     // Map existing cards by their data-link-id
     const existingCards = new Map();
@@ -709,7 +917,10 @@ function renderLinks(data) {
         const arrowLink = existing.querySelector('.card-arrow');
         if (titleEl) titleEl.textContent = link.title || 'Untitled';
         if (descEl) descEl.textContent = link.description || '';
-        if (emojiEl) emojiEl.textContent = getEmoji(link.thumbnail, index);
+        if (emojiEl) {
+          const stableIdx = allLinks.findIndex(l => l.id === id);
+          emojiEl.textContent = getEmoji(link.thumbnail, stableIdx < 0 ? 0 : stableIdx);
+        }
         if (arrowLink) {
           arrowLink.href = link.url || '#';
           arrowLink.onclick = function(event) {
@@ -732,7 +943,8 @@ function renderLinks(data) {
         card.className = "link-card";
         card.style.opacity = "1"; // Show immediately, no animation for restored cards
 
-        const emoji = getEmoji(link.thumbnail, index);
+        const stableIdx = allLinks.findIndex(l => l.id === id);
+        const emoji = getEmoji(link.thumbnail, stableIdx < 0 ? 0 : stableIdx);
         const desc = link.description ? `<p class="link-desc text-xs text-white/70 mt-1 ${currentView === "grid" ? "line-clamp-2 text-center" : "line-clamp-1"}">${escapeHtml(link.description)}</p>` : "";
         
         const cardLayout = currentView === "grid"
@@ -776,6 +988,12 @@ function renderLinks(data) {
       }
     });
     
+    // Ensure DOM order matches the current sort order
+    published.forEach((link) => {
+      const el = container.querySelector(`[data-link-id="${link.id}"]`);
+      if (el) container.appendChild(el);
+    });
+
     lucide.createIcons();
 
     // Keep open search results in sync with live updates
@@ -957,8 +1175,29 @@ function renderLinks(data) {
       listBtn.classList.add("text-gray-400");
     }
   }
-  listBtn.addEventListener("click", () => { currentView = "list"; updateViewButtons(); renderLinks(allLinks); });
-  gridBtn.addEventListener("click", () => { currentView = "grid"; updateViewButtons(); renderLinks(allLinks); });
+  listBtn.addEventListener("click", () => { currentView = "list"; updateViewButtons(); document.getElementById('links-container').innerHTML = ''; renderLinks(allLinks); });
+  gridBtn.addEventListener("click", () => { currentView = "grid"; updateViewButtons(); document.getElementById('links-container').innerHTML = ''; renderLinks(allLinks); });
+
+  // --- Sort button (cycles: Newest ⇄ A–Z) ---
+  const sortBtn   = document.getElementById("sort-btn");
+  const sortLabel = document.getElementById("sort-label");
+  const sortModes  = ["date", "alpha"];
+  const sortLabels = { date: "Newest", alpha: "A–Z" };
+  const sortToasts = { date: "Sorted: newest first", alpha: "Sorted A → Z" };
+
+  function updateSortButton() {
+    sortLabel.textContent = sortLabels[currentSort];
+    sortBtn.setAttribute("aria-label", `Sort: ${sortLabels[currentSort]} (click to change)`);
+  }
+
+  sortBtn.addEventListener("click", () => {
+    currentSort = sortModes[(sortModes.indexOf(currentSort) + 1) % sortModes.length];
+    updateSortButton();
+    showToast(sortToasts[currentSort]);
+    renderLinks(allLinks);
+  });
+
+  updateSortButton();
 
   // --- Search ---
   const searchModal   = document.getElementById('search-modal');
@@ -1149,6 +1388,34 @@ function renderLinks(data) {
       attributeFilter: ['class'],
     });
   });
+
+  // --- Scroll to top button ---
+  const scrollTopBtn = document.getElementById("scroll-top-btn");
+
+  function getScrollTop() {
+    return Math.max(
+      appWrapper.scrollTop || 0,                                  // actual scroll container
+      window.scrollY || document.documentElement.scrollTop || 0  // window fallback
+    );
+  }
+
+  function updateScrollTopBtn() {
+    scrollTopBtn.classList.toggle("visible", getScrollTop() > 300);
+  }
+
+  // capture:true also catches scroll events from #app-wrapper (scroll doesn't bubble)
+  window.addEventListener("scroll", updateScrollTopBtn, { passive: true, capture: true });
+  appWrapper.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+  updateScrollTopBtn();
+
+  scrollTopBtn.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = reduceMotion ? "auto" : "smooth";
+    appWrapper.scrollTo({ top: 0, behavior });
+    window.scrollTo({ top: 0, behavior });
+  });
+
+  lucide.createIcons(); // render the arrow-up icon
 </script>
 </body>
 </html>
