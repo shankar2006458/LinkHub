@@ -1,4 +1,4 @@
-const CACHE_NAME = "linkhub-v3";
+const CACHE_NAME = "linkhub-v4";
 
 // Optional files — a 404 for any of these is logged as a soft warning, never fails install.
 const PRECACHE_URLS = [
@@ -65,9 +65,10 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          if (cached) return cached;
-          const offline = await caches.match("./offline.html");
-          return offline || new Response("Offline", { status: 503 });
+          return cached || new Response("Offline", {
+            status: 503,
+            headers: { "Content-Type": "text/plain" }
+          });
         })
     );
     return;
